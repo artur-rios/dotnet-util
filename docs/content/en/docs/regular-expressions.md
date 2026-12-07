@@ -12,7 +12,9 @@ description: >-
 
 Every pattern except `HasNumberLowerAndUpperCharPattern` (whose `\d` matches any Unicode decimal digit) is ASCII
 only. Every pattern is anchored with `\z` where it is anchored at all, and compiled with a
-`MatchTimeoutMilliseconds` ceiling so no input can make a match run unbounded. For faster character class
+`MatchTimeoutMilliseconds` ceiling (one second) so no input can make a match run unbounded. The ceiling is
+wall-clock time, so it leaves room for the first match in a process, which compiles the matcher, and for the pauses
+of a process under a CPU quota. For faster character class
 checks, results that name which requirement failed, or email normalization, see [Text](../text/).
 
 ## Class Diagram

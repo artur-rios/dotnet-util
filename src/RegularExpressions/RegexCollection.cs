@@ -11,7 +11,14 @@ public static partial class RegexCollection
     /// Upper bound, in milliseconds, applied to every regex in this collection so that a pattern
     /// can never spin indefinitely on hostile input.
     /// </summary>
-    public const int MatchTimeoutMilliseconds = 100;
+    /// <remarks>
+    /// The timeout is wall-clock time from the start of a match, so it also counts what the match does not
+    /// control: the first match in a process compiles the generated matcher (tens of milliseconds), and a
+    /// process under a CPU quota (a container or a cgroup with a CPU limit) is paused whenever the quota runs
+    /// out, for up to a whole quota period. A second leaves room for both, so an ordinary input never times
+    /// out, while a match that really runs away is still stopped.
+    /// </remarks>
+    public const int MatchTimeoutMilliseconds = 1000;
 
     /// <summary>
     /// Pattern that matches a single email address (RFC 5322 addr-spec, simplified).
