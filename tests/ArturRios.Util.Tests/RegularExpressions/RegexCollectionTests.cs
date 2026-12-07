@@ -203,7 +203,7 @@ public class RegexCollectionTests
         Assert.Equal(pattern, regex.ToString());
         Assert.Equal(RegexOptions.None, regex.Options);
         Assert.Equal(TimeSpan.FromMilliseconds(RegexCollection.MatchTimeoutMilliseconds), regex.MatchTimeout);
-        Assert.Equal(100, RegexCollection.MatchTimeoutMilliseconds);
+        Assert.Equal(1000, RegexCollection.MatchTimeoutMilliseconds);
     }
 
     [Theory]
