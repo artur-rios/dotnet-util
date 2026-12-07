@@ -7,6 +7,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [2.3.2] - 2026-12-07
+
+### Fixed
+
+- `RegexCollection`'s match timeout (`MatchTimeoutMilliseconds`) rises from 100 ms to one second. The timeout is
+  wall-clock time, so the first match in a process, which compiles the generated matcher, could exceed it in a
+  process under a CPU quota (a container or a cgroup with a CPU limit) that was paused for running out of it, and an
+  ordinary address such as `ma12@hostname.com` threw `RegexMatchTimeoutException` instead of matching. A match that
+  really runs away is still stopped.
+
 ## [2.3.1] - 2026-11-19
 
 ### Changed
@@ -263,7 +273,8 @@ Several of the fixes in this release change results or signatures; what to chang
 - `CustomRandom` random numbers and strings, configured with `RandomStringOptions`.
 - `RegexCollection` and regex extension methods.
 
-[Unreleased]: https://github.com/artur-rios/dotnet-util/compare/2.3.1...HEAD
+[Unreleased]: https://github.com/artur-rios/dotnet-util/compare/2.3.2...HEAD
+[2.3.2]: https://github.com/artur-rios/dotnet-util/compare/2.3.1...2.3.2
 [2.3.1]: https://github.com/artur-rios/dotnet-util/compare/2.3.0...2.3.1
 [2.3.0]: https://github.com/artur-rios/dotnet-util/compare/2.2.1...2.3.0
 [2.2.1]: https://github.com/artur-rios/dotnet-util/compare/2.2.0...2.2.1
